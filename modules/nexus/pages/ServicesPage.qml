@@ -9,6 +9,7 @@ import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
+import qs.utils
 import qs.modules.nexus.common
 
 PageBase {
@@ -108,6 +109,23 @@ PageBase {
             to: HyprSunset.maxTemperature
             stepSize: HyprSunset.step
             onMoved: v => HyprSunset.setTemperature(Math.round(v / HyprSunset.step) * HyprSunset.step)
+        }
+
+        // NOTE(fork): where the screenshot preview and the annotation window save to. Kept in the config the
+        // command line shares, whose save dialog starts in the same folder
+        SectionHeader {
+            text: Tr.tr("Screenshots")
+        }
+
+        FolderRow {
+            first: true
+            last: true
+            // SEARCH: save location directory path capture picture
+            label: Tr.tr("Screenshots folder")
+            folder: Paths.screenshotsdir
+            resettable: LibConfig.screenshotsDir !== ""
+            onChosen: path => LibConfig.screenshotsDir = path
+            onReset: LibConfig.screenshotsDir = ""
         }
 
         // Polling

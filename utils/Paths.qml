@@ -29,6 +29,7 @@ Singleton {
     readonly property string assetsdir: `${data}/assets`
     readonly property string wallsdir: Quickshell.env("CAELESTIA_WALLPAPERS_DIR") || LibConfig.wallpapersDir
     readonly property string recsdir: Quickshell.env("CAELESTIA_RECORDINGS_DIR") || LibConfig.recordingsDir
+    readonly property string screenshotsdir: LibConfig.screenshotsDir || desktop
     readonly property string musicdir: absolutePath(GlobalConfig.paths.musicDir)
     readonly property string libdir: Quickshell.env("CAELESTIA_LIB_DIR") || "/usr/lib/caelestia"
 

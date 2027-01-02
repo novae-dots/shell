@@ -83,16 +83,26 @@ Scope {
         root.dismiss();
     }
 
-    // Write a copy of the capture to the desktop.
-    function saveToDesktop(): void {
+    // A new file in the folder screenshots are saved to
+    function newSavePath(): string {
+        return `${Paths.screenshotsdir}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
+    }
+
+    // Makes the folder first, as it is not guaranteed to exist
+    function saveCommand(from: string, to: string): list<string> {
+        return ["sh", "-c", "mkdir -p -- \"$1\" && cp -- \"$2\" \"$3\"", "sh", Paths.parentDir(to), from, to];
+    }
+
+    // Write a copy of the capture to the screenshots folder.
+    function save(): void {
         if (!root.capturePath || saveProcess.running)
             return;
 
         // Hold off the timeout so the copy can't be cleared part way through.
         countdown.stop();
 
-        root.savePath = `${Paths.desktop}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
-        saveProcess.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", Paths.desktop, root.capturePath, root.savePath];
+        root.savePath = root.newSavePath();
+        saveProcess.command = root.saveCommand(root.capturePath, root.savePath);
         saveProcess.running = true;
     }
 
@@ -100,8 +110,8 @@ Scope {
         id: editorParent
     }
 
-    // Upstream's annotation window. Saving writes the annotated capture to the desktop, the
-    // same place the preview's own save button puts it; copying puts it on the clipboard.
+    // Upstream's annotation window. Saving writes the annotated capture to the
+    // screenshots folder, the same place the preview's own save button puts it; copying puts it on the clipboard.
     Component {
         id: editorComp
 
@@ -109,8 +119,8 @@ Scope {
             id: editor
 
             onSaved: path => {
-                editorSave.savePath = `${Paths.desktop}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
-                editorSave.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", Paths.desktop, path, editorSave.savePath];
+                editorSave.savePath = root.newSavePath();
+                editorSave.command = root.saveCommand(path, editorSave.savePath);
                 editorSave.running = true;
             }
             onCopied: {
@@ -158,7 +168,6 @@ Scope {
     Process {
         id: saveProcess
 
-        // The desktop directory is not guaranteed to exist.
         onExited: code => { // qmllint disable signal-handler-parameters
             if (code !== 0) {
                 Toaster.toast(Tr.tr("Failed to save screenshot"), Paths.shortenHome(root.savePath), "error", Toast.Error);
@@ -378,7 +387,7 @@ Scope {
                         type: IconButton.Filled
                         isRound: true
                         radiusMorph: false
-                        onClicked: root.saveToDesktop()
+                        onClicked: root.save()
                     }
                 }
             }

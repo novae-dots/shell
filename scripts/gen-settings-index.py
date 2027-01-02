@@ -84,7 +84,7 @@ NEEDS_SELECTION = {
 
 # Row types holding one setting. Anything else in a page is layout or chrome.
 ROW_TYPES = {
-    "AssetRow", "ComboBoxRow", "InfoRow", "NavRow", "PopupRow", "PowerProfileSelector",
+    "AssetRow", "ComboBoxRow", "FolderRow", "InfoRow", "NavRow", "PopupRow", "PowerProfileSelector",
     "RefreshRateSelector", "RowButton", "SelectRow", "SliderRow", "StepperRow",
     "TextFieldRow", "TimeoutRow", "ToggleRow", "TriStateRow",
 }

@@ -16,6 +16,8 @@ class LibConfig : public QObject {
 
     Q_PROPERTY(QString wallpapersDir READ wallpapersDir NOTIFY wallpapersDirChanged)
     Q_PROPERTY(QString recordingsDir READ recordingsDir NOTIFY recordingsDirChanged)
+    // NOTE(fork): empty until one is chosen, unlike the others: the shell saves to the desktop until then
+    Q_PROPERTY(QString screenshotsDir READ screenshotsDir WRITE setScreenshotsDir NOTIFY screenshotsDirChanged)
     Q_PROPERTY(bool smartMode READ smartMode WRITE setSmartMode NOTIFY smartModeChanged)
     Q_PROPERTY(bool smartFlavour READ smartFlavour WRITE setSmartFlavour NOTIFY smartFlavourChanged)
 
@@ -26,6 +28,9 @@ public:
     [[nodiscard]] QString wallpapersDir() const;
     [[nodiscard]] QString recordingsDir() const;
 
+    [[nodiscard]] QString screenshotsDir() const;
+    void setScreenshotsDir(const QString& dir);
+
     [[nodiscard]] bool smartMode() const;
     void setSmartMode(bool enabled);
 
@@ -35,6 +40,7 @@ public:
 signals:
     void wallpapersDirChanged();
     void recordingsDirChanged();
+    void screenshotsDirChanged();
     void smartModeChanged();
     void smartFlavourChanged();
 
@@ -43,6 +49,7 @@ private:
 
     QString m_wallpapersDir;
     QString m_recordingsDir;
+    QString m_screenshotsDir;
     bool m_smartMode = true;
     bool m_smartFlavour = true;
 

@@ -2156,6 +2156,14 @@ QtObject {
             page: "services",
             path: [],
             title: Tr.tr("Services"),
+            section: Tr.tr("Screenshots"),
+            label: Tr.tr("Screenshots folder"),
+            keywords: "save location directory path capture picture"
+        },
+        {
+            page: "services",
+            path: [],
+            title: Tr.tr("Services"),
             section: Tr.tr("Polling"),
             label: Tr.tr("Media refresh"),
             subtext: Tr.tr("How often the media position updates (ms)")
