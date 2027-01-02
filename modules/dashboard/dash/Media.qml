@@ -266,7 +266,8 @@ Item {
         playing: root.active && root.visible && root.source.isPlaying && PowerSaving.animations
         speed: Audio.beatTracker.bpm / Config.general.mediaGifSpeedAdjustment // qmllint disable unresolved-type
         source: Paths.absolutePath(Config.paths.mediaGif)
-        sourceSize: Qt.size(decodeCap, decodeCap)
+        // Width only: an AnimatedImage given both stretches its frames to that exact size
+        sourceSize.width: decodeCap
         cache: false
         asynchronous: true
         fillMode: AnimatedImage.PreserveAspectFit
