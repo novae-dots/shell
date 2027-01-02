@@ -1,7 +1,7 @@
 #include "visualanalyser.hpp"
 
 #include <qqmlengine.h>
-#include <qrect.h>
+#include <qquickimageprovider.h>
 #include <qsize.h>
 #include <qtconcurrentrun.h>
 
@@ -21,10 +21,6 @@ VisualAnalyser::VisualAnalyser(QObject* parent)
         if (QUrl(m_source) == url)
             analyse(file.toLocalFile());
     });
-}
-
-VisualAnalyser::~VisualAnalyser() {
-    m_pixmap.clear(this);
 }
 
 QString VisualAnalyser::source() const {
@@ -50,46 +46,55 @@ void VisualAnalyser::componentComplete() {
 }
 
 void VisualAnalyser::resolve() {
-    m_pixmap.clear(this);
-
+    if (m_analysis.dominant.isValid()) {
+        m_analysis = {};
+        emit dominantColourChanged();
+        emit luminanceChanged();
+    }
     if (m_source.isEmpty())
         return;
 
-    const QUrl url(m_source);
+    const auto source =
+        m_source.startsWith(u"image://icon//") ? m_source.sliced(QStringView(u"image://icon/").size()) : m_source;
+    const QUrl url(source);
     if (RemoteCache::isRemote(url)) {
         RemoteCache::instance()->fetch(url).then(this, [this, url](const QUrl& file) {
-            if (QUrl(m_source) == url)
+            if (QUrl(m_source) == url) // image://icon// can't be remote, so this is fine
                 analyse(file.toLocalFile());
         });
     } else if (url.scheme() == u"image") {
         analyseProvider(url);
     } else {
-        analyse(url.isLocalFile() ? url.toLocalFile() : m_source);
+        analyse(url.isLocalFile() ? url.toLocalFile() : source);
     }
 }
 
 void VisualAnalyser::analyse(const QString& path) {
-    apply(media::analyseForPath(path));
+    if (!path.isEmpty())
+        apply(media::analyseForPath(path));
 }
 
 void VisualAnalyser::analyseProvider(const QUrl& url) {
-    auto* const engine = qmlEngine(this);
+    const auto* engine = qmlEngine(this);
     if (!engine)
         return;
 
-    m_pixmap.load(engine, url, QRect(), k_providerSize, QQuickPixmap::Cache | QQuickPixmap::Asynchronous);
-    if (m_pixmap.isReady())
-        onPixmapLoaded();
-    else if (m_pixmap.isLoading())
-        m_pixmap.connectFinished(this, SLOT(onPixmapLoaded()));
-}
-
-void VisualAnalyser::onPixmapLoaded() {
-    if (!m_pixmap.isReady())
+    auto* const base = engine->imageProvider(url.host());
+    if (!base)
         return;
 
-    auto image = m_pixmap.image();
-    m_pixmap.clear(this);
+    // Keep the ?path= / ?fallback= query, drop only scheme, host and leading slash
+    const auto id = url.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority).mid(1);
+
+    QImage image;
+    if (base->imageType() == QQmlImageProviderBase::Image) {
+        auto* const provider = static_cast<QQuickImageProvider*>(base);
+        image = provider->requestImage(id, nullptr, k_providerSize).copy();
+    } else if (base->imageType() == QQmlImageProviderBase::Pixmap) {
+        auto* const provider = static_cast<QQuickImageProvider*>(base);
+        image = provider->requestPixmap(id, nullptr, k_providerSize).toImage();
+    }
+
     if (image.isNull())
         return;
 

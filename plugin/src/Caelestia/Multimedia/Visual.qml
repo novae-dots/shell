@@ -101,7 +101,7 @@ Item {
         visible: !root.frozen || root.stillCaptured
         source: vis.imagePath
         sourceSize: vis.sourceSize
-        asynchronous: true
+        asynchronous: !source.toString().startsWith("image://")
         autoTransform: true
         fillMode: vis.fillMode
     }

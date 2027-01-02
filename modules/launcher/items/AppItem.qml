@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.Scheme
 import qs.components
@@ -33,10 +32,10 @@ Item {
         anchors.rightMargin: Tokens.padding.medium
         anchors.margins: Tokens.padding.small
 
-        IconImage {
+        StyledImage {
             id: icon
 
-            asynchronous: true
+            type: StyledImage.Icon
             source: Quickshell.iconPath(root.modelData?.icon, "image-missing")
             implicitSize: parent.height * 0.8
 

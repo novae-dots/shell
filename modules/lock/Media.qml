@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
@@ -34,13 +33,6 @@ ClipRect {
     FadeImage {
         anchors.fill: parent
         source: root.source.coverSource
-
-        asynchronous: true
-        fillMode: Image.PreserveAspectCrop
-        sourceSize: {
-            const dpr = (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1;
-            return Qt.size(width * dpr, height * dpr);
-        }
 
         layer.enabled: true
 

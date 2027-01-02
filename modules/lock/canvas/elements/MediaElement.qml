@@ -57,7 +57,6 @@ Item {
             FadeImage {
                 anchors.fill: parent
                 source: root.source.coverSource
-                asynchronous: true
                 fillMode: Image.PreserveAspectCrop
                 sourceSize: Qt.size(root.artSize * 2, root.artSize * 2)
             }
