@@ -128,6 +128,16 @@ StyledWindow {
             ShelfTools.close();
     }
 
+    // One panel at a time: whatever is already up makes way for the tools, as they do for it (see below)
+    onShelfToolsOpenChanged: {
+        if (!shelfToolsOpen)
+            return;
+        screenState.dashboard = false;
+        screenState.launcher = false;
+        screenState.sidebar = false;
+        screenState.session = false;
+    }
+
     onHasFullscreenChanged: {
         screenState.launcher = false;
         screenState.dashboard = false;
