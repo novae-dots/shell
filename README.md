@@ -282,23 +282,15 @@ This fork is only worth anything because of the people below.
 - **Battery power management** - based on [PR #1](https://github.com/novae-dots/shell/pull/1) by [@PixelKhaos](https://github.com/PixelKhaos).
 - **Displays page** - based on [PR #1629](https://github.com/caelestia-dots/shell/pull/1629) by
   [@devalentineomonya](https://github.com/devalentineomonya).
-- **KDE-Connect card** - based on [PR #4](https://github.com/novae-dots/shell/pull/4) by
-  [@Mestane](https://github.com/Mestane).
-- **[Caelestia Connect](https://github.com/maylton/caelestia-connect)** - the phone's taskbar icon, notch bubble
-  and popout, by [@maylton](https://github.com/maylton), brought to the plugin by
-  [@GwynnN7](https://github.com/GwynnN7) in [PR #3](https://github.com/novae-dots/plugins/pull/3).
 - **Clipboard history** - from [PR #55](https://github.com/novae-dots/shell/pull/55) by
   [@obedjoshua](https://github.com/obedjoshua).
-- **Emoji picker**, **session menu** and **equalizer** - from
-  [caelestia-equalizer](https://github.com/DevMagician543/caelestia-equalizer), caelestia-emoji-picker and
-  caelestia-powermenu by [@DevMagician543](https://github.com/DevMagician543).
+- **Emoji picker** and **session menu** - from caelestia-emoji-picker and caelestia-powermenu by [@DevMagician543](https://github.com/DevMagician543).
 - **workspace preview** and **proccess list** - based on [caelestia](https://github.com/luca-saggese/caelestia) by [@luca-saggese](https://github.com/luca-saggese)
 - **Widgets Inspiration** - based on [lucid](https://github.com/Sn3akyy1/lucid) by [@Sn3akyy1](https://github.com/Sn3akyy1)
 - **Game mode scripts**, **reorderable dashboard tabs** and a **lyrics crash fix** - based on
   [caelestia-debian-build](https://gitlab.com/caelestia-debian-build/shell) by Yamil Jaskolowski, with the
   crash fix by [@Aviralansh](https://github.com/Aviralansh).
-- **[Wormhole](https://github.com/AstraSuite/Wormhole)** - Material 3 `xdg-desktop-portal` backend by
-  [@dim-ghub](https://github.com/dim-ghub) and the AstraSuite contributors.
+
 
 And special thanks again to [@Sn3akyy1](https://github.com/Sn3akyy1) for helping out with visual elements and offering feedback on the project.
 
