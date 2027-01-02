@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
@@ -5,7 +7,6 @@ import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.widgets
-import qs.services
 import qs.modules.nexus.common
 
 // A file in the shelf's tools: the file itself, which can be dragged out from here as well, its name

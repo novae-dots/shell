@@ -44,8 +44,8 @@ Column {
     }
 
     function buttonAt(index: int): var {
-        const item = repeater.itemAt(index);
-        return item && item.isAction ? item.buttonItem : null;
+        const slot = repeater.itemAt(index) as ActionSlot;
+        return slot?.isAction ? slot.buttonItem : null;
     }
 
     // Move focus to the next/previous action, skipping the animation and anything switched off
@@ -88,49 +88,51 @@ Column {
 
         model: root.items
 
-        delegate: Item {
-            id: delegateItem
+        delegate: ActionSlot {}
+    }
 
-            required property var modelData
-            required property int index
+    component ActionSlot: Item {
+        id: delegateItem
 
-            readonly property bool isAction: delegateItem.modelData.id !== "__gif"
-            readonly property var action: root.builtinActions[delegateItem.modelData.id] ?? null
+        required property var modelData
+        required property int index
 
-            property alias buttonItem: sessionButton
+        readonly property bool isAction: delegateItem.modelData.id !== "__gif"
+        readonly property var action: root.builtinActions[delegateItem.modelData.id] ?? null
 
-            width: Tokens.sizes.session.button
-            height: width
-            implicitWidth: Tokens.sizes.session.button
-            implicitHeight: Tokens.sizes.session.button
+        property alias buttonItem: sessionButton
 
-            Component.onCompleted: {
-                if (root.interactive && delegateItem.index === root.firstActionIndex)
-                    sessionButton.forceActiveFocus();
-            }
+        width: Tokens.sizes.session.button
+        height: width
+        implicitWidth: Tokens.sizes.session.button
+        implicitHeight: Tokens.sizes.session.button
 
-            SessionButton {
-                id: sessionButton
+        Component.onCompleted: {
+            if (root.interactive && delegateItem.index === root.firstActionIndex)
+                sessionButton.forceActiveFocus();
+        }
 
-                anchors.fill: parent
-                visible: delegateItem.isAction
-                displayIndex: delegateItem.index
-                icon: delegateItem.action?.icon ?? ""
-                actionId: delegateItem.modelData.id
-            }
+        SessionButton {
+            id: sessionButton
 
-            AnimatedImage {
-                anchors.fill: parent
-                visible: !delegateItem.isAction
+            anchors.fill: parent
+            visible: delegateItem.isAction
+            displayIndex: delegateItem.index
+            icon: delegateItem.action?.icon ?? ""
+            actionId: delegateItem.modelData.id
+        }
 
-                playing: visible
-                asynchronous: true
-                speed: Config.general.sessionGifSpeed
-                source: Paths.absolutePath(Config.paths.sessionGif)
-                fillMode: AnimatedImage.PreserveAspectFit
+        AnimatedImage {
+            anchors.fill: parent
+            visible: !delegateItem.isAction
 
-                sourceSize.width: width * ((QsWindow.window as QsWindow)?.devicePixelRatio ?? 1)
-            }
+            playing: visible
+            asynchronous: true
+            speed: Config.general.sessionGifSpeed
+            source: Paths.absolutePath(Config.paths.sessionGif)
+            fillMode: AnimatedImage.PreserveAspectFit
+
+            sourceSize.width: width * ((QsWindow.window as QsWindow)?.devicePixelRatio ?? 1)
         }
     }
 

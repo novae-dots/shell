@@ -64,6 +64,19 @@ RowLayout {
         middleEnd = last ? last.x + last.width : 0;
     }
 
+    // Opens an entry's popout without the pointer having to be on it
+    function openPopout(id: string): void {
+        for (let i = 0; i < repeater.count; i++) {
+            const entry = repeater.itemAt(i) as EntryWrapper;
+            if (entry?.entryId !== id)
+                continue;
+            popouts.currentName = id;
+            popouts.currentCenter = Qt.binding(() => entry.x + entry.width / 2);
+            popouts.hasCurrent = true;
+            return;
+        }
+    }
+
     Timer {
         id: middleTimer
 
@@ -160,19 +173,6 @@ RowLayout {
             popouts.hasCurrent = true;
         } else {
             popouts.hasCurrent = false;
-        }
-    }
-
-    // Opens an entry's popout without the pointer having to be on it
-    function openPopout(id: string): void {
-        for (let i = 0; i < repeater.count; i++) {
-            const entry = repeater.itemAt(i) as EntryWrapper;
-            if (entry?.entryId !== id)
-                continue;
-            popouts.currentName = id;
-            popouts.currentCenter = Qt.binding(() => entry.x + entry.width / 2);
-            popouts.hasCurrent = true;
-            return;
         }
     }
 

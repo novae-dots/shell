@@ -92,15 +92,6 @@ Item {
             hasCurrent = false;
     }
 
-    Connections {
-        function onDraggingOutChanged(): void {
-            if (!Shelf.draggingOut && !root.shelfTools && root.currentName === "shelf")
-                root.hasCurrent = false;
-        }
-
-        target: Shelf
-    }
-
     focus: hasCurrent
     Keys.onEscapePressed: {
         // Forward escape to password popout if active, otherwise close
@@ -119,6 +110,15 @@ Item {
         if (currentName === "wirelesspassword") {
             event.accepted = false;
         }
+    }
+
+    Connections {
+        function onDraggingOutChanged(): void {
+            if (!Shelf.draggingOut && !root.shelfTools && root.currentName === "shelf")
+                root.hasCurrent = false;
+        }
+
+        target: Shelf
     }
 
     PopoutState {

@@ -60,7 +60,7 @@ Singleton {
     }
 
     function screenOf(item: Item): ShellScreen {
-        return item.QsWindow.window?.screen ?? null;
+        return (item.QsWindow.window as QsWindow)?.screen ?? null;
     }
 
     // How the last of it went has been seen by now, unless it is still going

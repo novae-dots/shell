@@ -633,20 +633,20 @@ CustomMouseArea {
 
             const near = fileDrop.nearNotch(x, y);
             // Anywhere along the bar will do, for when the notch is not there to drop on
-            const onBar = !near && bar.takesShelf && bar.isOver(x, y, root.width, root.height, true);
+            const onBar = !near && root.bar.takesShelf && root.bar.isOver(x, y, root.width, root.height, true);
             if (near || onBar)
                 shelfLeave.stop();
             root.panels.notch.fileDragNear = near;
-            bar.fileDragOver = onBar;
+            root.bar.fileDragOver = onBar;
             if (onBar && Config.bar.showOnHover)
-                bar.isHovered = true;
+                root.bar.isHovered = true;
         }
 
         function letGo(): void {
             root.panels.notch.fileDragNear = false;
-            if (bar.fileDragOver && Config.bar.showOnHover)
-                bar.isHovered = false;
-            bar.fileDragOver = false;
+            if (root.bar.fileDragOver && Config.bar.showOnHover)
+                root.bar.isHovered = false;
+            root.bar.fileDragOver = false;
         }
 
         anchors.fill: parent
@@ -668,7 +668,7 @@ CustomMouseArea {
             shelfLeave.restart();
         }
         onDropped: drop => {
-            const shelve = (root.panels.notch.fileDragNear || bar.fileDragOver) && !Shelf.draggingOut && drop.hasUrls;
+            const shelve = (root.panels.notch.fileDragNear || root.bar.fileDragOver) && !Shelf.draggingOut && drop.hasUrls;
             fileDrop.letGo();
             if (!shelve)
                 return;

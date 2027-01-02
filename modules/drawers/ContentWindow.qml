@@ -105,6 +105,9 @@ StyledWindow {
     // in the same instant, so the frame, the notch and its content stay in step.
     property real notchMorph: desktopEmpty ? 1 : 0
 
+    // NOTE(fork): whether the drop shelf's tools are open on this screen, out of the notch or the bar
+    readonly property bool shelfToolsOpen: panels.shelfTools.shouldBeActive || panels.popouts.shelfTools
+
     // Vertical offset for a panel hanging from the top or bottom edge: while the bar's middle is cut away the
     // frame is thinner there, so a panel sitting in that stretch moves back towards the screen edge to stay
     // attached to it. A panel over one of the bar's ends (or overlapping them) stays where it is.
@@ -120,19 +123,16 @@ StyledWindow {
         return (atTop ? -1 : 1) * bar.cutDepth * middleProg;
     }
 
+    function closeShelfTools(): void {
+        if (shelfToolsOpen)
+            ShelfTools.close();
+    }
+
     onHasFullscreenChanged: {
         screenState.launcher = false;
         screenState.dashboard = false;
         panels.popouts.close();
         closeShelfTools();
-    }
-
-    // NOTE(fork): whether the drop shelf's tools are open on this screen, out of the notch or the bar
-    readonly property bool shelfToolsOpen: panels.shelfTools.shouldBeActive || panels.popouts.shelfTools
-
-    function closeShelfTools(): void {
-        if (shelfToolsOpen)
-            ShelfTools.close();
     }
 
     name: "drawers"

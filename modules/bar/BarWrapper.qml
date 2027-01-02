@@ -72,6 +72,13 @@ Item {
     }
 
     // pos is the coordinate along the bar's long axis (y for vertical bars, x for horizontal ones)
+    function openPopout(id: string): void {
+        if (root.vertical)
+            (content.item as Bar)?.openPopout(id);
+        else
+            (content.item as HBar)?.openPopout(id);
+    }
+
     function checkPopout(pos: real): void {
         content.item?.checkPopout(pos);
     }
@@ -131,7 +138,7 @@ Item {
     Connections {
         function onOpenChanged(): void {
             if (root.popouts.shelfTools)
-                Qt.callLater(() => content.item?.openPopout("shelf"));
+                Qt.callLater(root.openPopout, "shelf");
         }
 
         target: ShelfTools

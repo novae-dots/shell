@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.utils
 
 // NOTE(fork): a drop shelf - somewhere to park files on the way from one place to another. Files
@@ -136,6 +137,10 @@ Singleton {
         }));
     }
 
+    // In the bar for whenever the notch is not showing it, also where the bar's layout was saved before
+    // there was one to put in it
+    Component.onCompleted: Plugins.placeActivity("shelf")
+
     Process {
         id: probeProc
 
@@ -160,10 +165,6 @@ Singleton {
             }
         }
     }
-
-    // In the bar for whenever the notch is not showing it, also where the bar's layout was saved before
-    // there was one to put in it
-    Component.onCompleted: Plugins.placeActivity("shelf")
 
     FileView {
         id: store
