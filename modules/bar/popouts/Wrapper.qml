@@ -34,6 +34,11 @@ Item {
     property string detachedMode
     property string queuedMode
 
+    // NOTE(fork): the drop shelf's tools are open out of the bar. They stay up until they are put away, rather
+    // than until the pointer leaves, as does the shelf while a file is being dragged out of it
+    readonly property bool shelfTools: ShelfTools.openOn(root.screen, "bar")
+    readonly property bool pinned: hasCurrent && currentName === "shelf" && (shelfTools || Shelf.draggingOut)
+
     // The sidebar is up: it covers the corner these hang into, so they stay shut rather than
     // opening over it
     readonly property bool blocked: ShellState.forScreen(root.screen)?.sidebar ?? false
@@ -78,6 +83,22 @@ Item {
     onHasCurrentChanged: {
         if (hasCurrent && blocked)
             hasCurrent = false;
+        if (!hasCurrent && shelfTools)
+            ShelfTools.close();
+    }
+
+    onShelfToolsChanged: {
+        if (!shelfTools && currentName === "shelf")
+            hasCurrent = false;
+    }
+
+    Connections {
+        function onDraggingOutChanged(): void {
+            if (!Shelf.draggingOut && !root.shelfTools && root.currentName === "shelf")
+                root.hasCurrent = false;
+        }
+
+        target: Shelf
     }
 
     focus: hasCurrent
@@ -128,6 +149,7 @@ Item {
 
         sourceComponent: Content {
             popouts: popoutState
+            shelfTools: root.shelfTools
         }
     }
 

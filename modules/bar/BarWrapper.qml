@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import qs.components
+import qs.services
 import qs.utils
 import qs.modules.bar.popouts as BarPopouts
 
@@ -37,10 +38,14 @@ Item {
     readonly property int padding: Math.max(Tokens.padding.small, Config.border.thickness)
     readonly property int contentThickness: Tokens.sizes.bar.innerWidth + padding * 2
     readonly property int exclusiveZone: !disabled && (Config.bar.persistent || screenState.bar) ? contentThickness : Config.border.thickness
-    readonly property bool shouldBeVisible: !fullscreen && !disabled && (Config.bar.persistent || screenState.bar || screenState.tray || isHovered || held)
+    readonly property bool shouldBeVisible: !fullscreen && !disabled && (Config.bar.persistent || screenState.bar || screenState.tray || isHovered || held || popouts.shelfTools)
     property bool isHovered
     // NOTE(fork): kept out while the session menu is up, which opens from its power button
     property bool held
+    // NOTE(fork): a file is being dragged over the bar (see modules/drawers/Interactions.qml)
+    property bool fileDragOver
+    // Whether the drop shelf has somewhere to be in this bar, for when the notch does not show it
+    readonly property bool takesShelf: !disabled && Config.bar.entries.values.some(e => e.id === "shelf" && e.enabled)
     readonly property Item barContent: content.item as Item
 
     // Space taken from each screen edge, used to position everything that lives inside the frame
@@ -121,6 +126,17 @@ Item {
         }
     ]
 
+    // The shelf's tools are one of the bar's popouts when they open out of it. A moment later, for a bar that
+    // has to come out first
+    Connections {
+        function onOpenChanged(): void {
+            if (root.popouts.shelfTools)
+                Qt.callLater(() => content.item?.openPopout("shelf"));
+        }
+
+        target: ShelfTools
+    }
+
     // The strip is the part of the bar currently revealed; it grows from the border thickness to the full bar
     Item {
         id: strip
@@ -157,6 +173,7 @@ Item {
             popouts: root.popouts
             fullscreen: root.fullscreen
             middleHidden: root.middleHidden
+            fileDragOver: root.fileDragOver
         }
     }
 
@@ -169,6 +186,7 @@ Item {
             popouts: root.popouts // qmllint disable incompatible-type
             fullscreen: root.fullscreen
             middleHidden: root.middleHidden
+            fileDragOver: root.fileDragOver
         }
     }
 }

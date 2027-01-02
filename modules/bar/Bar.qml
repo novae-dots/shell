@@ -29,6 +29,10 @@ ColumnLayout {
     readonly property bool timerHidden: ShellState.componentsFor(screen)?.panels?.notch?.showsTimer ?? false
     // NOTE(fork): and the download ring, so it is only here while the notch is not showing it
     readonly property bool downloadsHidden: ShellState.componentsFor(screen)?.panels?.notch?.showsDownloads ?? false
+    // NOTE(fork): and the drop shelf
+    readonly property bool shelfHidden: ShellState.componentsFor(screen)?.panels?.notch?.showsShelf ?? false
+    // A file is being dragged over the bar, where letting go shelves it
+    property bool fileDragOver
     // NOTE(fork): and the recording dot, on the same terms
     readonly property bool recordingHidden: ShellState.componentsFor(screen)?.panels?.notch?.showsRecording ?? false
 
@@ -124,11 +128,26 @@ ColumnLayout {
             popouts.currentName = `plugin-${id}`;
             popouts.currentCenter = (ch.item as Item).mapToItem(root, 0, (ch.item as Item).implicitHeight / 2).y ?? 0;
             popouts.hasCurrent = true;
+        } else if (id === "shelf") {
+            root.openPopout(id);
         } else if (id === "timer") {
             // The section has room for the ring and nothing more, so hovering it opens the count's own panel
             popouts.currentName = "timer";
             popouts.currentCenter = (ch.item as Item).mapToItem(root, 0, (ch.item as Item).implicitHeight / 2).y ?? 0;
             popouts.hasCurrent = true;
+        }
+    }
+
+    // Opens an entry's popout without the pointer having to be on it
+    function openPopout(id: string): void {
+        for (let i = 0; i < repeater.count; i++) {
+            const entry = repeater.itemAt(i) as EntryWrapper;
+            if (entry?.entryId !== id)
+                continue;
+            popouts.currentName = id;
+            popouts.currentCenter = Qt.binding(() => entry.y + entry.height / 2);
+            popouts.hasCurrent = true;
+            return;
         }
     }
 
@@ -245,6 +264,20 @@ ColumnLayout {
 
                     DownloadRing {
                         objectName: "taskbarDownloads"
+                    }
+                }
+            }
+            DelegateChoice {
+                roleValue: "shelf"
+                delegate: EntryWrapper {
+                    // NOTE(fork): the drop shelf, in the bar for whenever the notch cannot show it. Out while
+                    // a file is dragged over the bar as well, so there is somewhere to aim for
+                    shown: !root.shelfHidden && (Shelf.count > 0 || root.fileDragOver || root.popouts.shelfTools)
+
+                    ShelfMark {
+                        objectName: "taskbarShelf"
+                        screen: root.screen
+                        dropping: root.fileDragOver
                     }
                 }
             }

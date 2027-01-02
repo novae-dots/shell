@@ -12,6 +12,7 @@ Item {
     id: root
 
     required property PopoutState popouts
+    required property bool shelfTools
     readonly property Popout currentPopout: content.children.find(c => c.shouldBeActive) ?? null
     readonly property Item current: currentPopout?.item ?? null
 
@@ -141,6 +142,13 @@ Item {
             // what the notch's bubble shows too
             name: "downloads"
             sourceComponent: DownloadDetails {}
+        }
+
+        Popout {
+            name: "shelf"
+            sourceComponent: ShelfPopout {
+                tools: root.shelfTools
+            }
         }
 
         // NOTE(fork): and what plugins have to say about the marks they put in the bar

@@ -161,6 +161,10 @@ Singleton {
         }
     }
 
+    // In the bar for whenever the notch is not showing it, also where the bar's layout was saved before
+    // there was one to put in it
+    Component.onCompleted: Plugins.placeActivity("shelf")
+
     FileView {
         id: store
 

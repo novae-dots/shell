@@ -127,8 +127,8 @@ StyledWindow {
         closeShelfTools();
     }
 
-    // NOTE(fork): whether the drop shelf's tools are open on this screen
-    readonly property bool shelfToolsOpen: panels.shelfTools.shouldBeActive
+    // NOTE(fork): whether the drop shelf's tools are open on this screen, out of the notch or the bar
+    readonly property bool shelfToolsOpen: panels.shelfTools.shouldBeActive || panels.popouts.shelfTools
 
     function closeShelfTools(): void {
         if (shelfToolsOpen)

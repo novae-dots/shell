@@ -152,6 +152,7 @@ class BarConfig : public settings::ObjectNode {
             // the tray, out of the end of the bar the tray and clock already share
             LIST_ENTRY(recording, true),
             LIST_ENTRY(builds, true),
+            LIST_ENTRY(shelf, true),
             LIST_ENTRY(downloads, true),
             LIST_ENTRY(timer, true),
             LIST_ENTRY(tray, true),

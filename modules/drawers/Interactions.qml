@@ -331,7 +331,7 @@ CustomMouseArea {
             if (!utilitiesShortcutActive)
                 root.setPanel("utilities", false);
 
-            if (!popouts.currentName.startsWith("traymenu") || ((popouts.current as StackView)?.depth ?? 0) <= 1) {
+            if (!popouts.pinned && (!popouts.currentName.startsWith("traymenu") || ((popouts.current as StackView)?.depth ?? 0) <= 1)) {
                 popouts.hasCurrent = false;
                 bar.closeTray();
             }
@@ -351,7 +351,7 @@ CustomMouseArea {
         root.updateHotCorner(event.x, event.y);
 
         // NOTE(fork): nor over the shelf's tools, which the dashboard would open on top of
-        if (popouts.isDetached || root.panels.shelfTools.shouldBeActive)
+        if (popouts.isDetached || popouts.pinned || root.panels.shelfTools.shouldBeActive)
             return;
 
         const x = event.x;
@@ -631,12 +631,22 @@ CustomMouseArea {
             if (Shelf.draggingOut)
                 return;
 
-            if (fileDrop.nearNotch(x, y)) {
+            const near = fileDrop.nearNotch(x, y);
+            // Anywhere along the bar will do, for when the notch is not there to drop on
+            const onBar = !near && bar.takesShelf && bar.isOver(x, y, root.width, root.height, true);
+            if (near || onBar)
                 shelfLeave.stop();
-                root.panels.notch.fileDragNear = true;
-            } else {
-                root.panels.notch.fileDragNear = false;
-            }
+            root.panels.notch.fileDragNear = near;
+            bar.fileDragOver = onBar;
+            if (onBar && Config.bar.showOnHover)
+                bar.isHovered = true;
+        }
+
+        function letGo(): void {
+            root.panels.notch.fileDragNear = false;
+            if (bar.fileDragOver && Config.bar.showOnHover)
+                bar.isHovered = false;
+            bar.fileDragOver = false;
         }
 
         anchors.fill: parent
@@ -658,8 +668,8 @@ CustomMouseArea {
             shelfLeave.restart();
         }
         onDropped: drop => {
-            const shelve = root.panels.notch.fileDragNear && !Shelf.draggingOut && drop.hasUrls;
-            root.panels.notch.fileDragNear = false;
+            const shelve = (root.panels.notch.fileDragNear || bar.fileDragOver) && !Shelf.draggingOut && drop.hasUrls;
+            fileDrop.letGo();
             if (!shelve)
                 return;
 
@@ -672,7 +682,7 @@ CustomMouseArea {
             id: shelfLeave
 
             interval: 150
-            onTriggered: root.panels.notch.fileDragNear = false
+            onTriggered: fileDrop.letGo()
         }
     }
 
