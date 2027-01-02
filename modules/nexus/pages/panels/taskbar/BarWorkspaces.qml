@@ -36,6 +36,15 @@ PageBase {
         }
 
         ToggleRow {
+            // SEARCH: hover cursor mouse pill highlight
+            text: Tr.tr("Indicator follows the pointer")
+            subtext: Tr.tr("Move it to the workspace you hover, on a left or right taskbar")
+            disabled: !Config.bar.workspaces.activeIndicator
+            checked: Config.bar.workspaces.indicatorFollowsPointer
+            onToggled: GlobalConfig.bar.workspaces.indicatorFollowsPointer = checked
+        }
+
+        ToggleRow {
             text: Tr.trCtx("Active trail", "bar workspaces")
             checked: Config.bar.workspaces.activeTrail
             onToggled: GlobalConfig.bar.workspaces.activeTrail = checked

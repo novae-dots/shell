@@ -26,12 +26,13 @@ ClipRect {
     readonly property int activeWsIdx: activeWsAddress ? workspaceIndex(activeWsAddress) : -1
     readonly property int shown: Math.max(1, Config.bar.workspaces.shown)
     // NOTE(fork): the pointer over the strip trades the marks for the workspace numbers, and the
-    // pill follows it, so the workspace it is over reads before it is clicked
+    // pill follows it, so the workspace it is over reads before it is clicked. Following can be switched
+    // off, except under a dragged window, where it is what shows where the window would go
     property bool stripHovered: false
     property string hoveredWs: ""
     readonly property bool numbersShown: root.stripHovered && Config.bar.workspaces.displayType === BarWorkspaceDisplay.Shapes
     readonly property int litWsIdx: {
-        if (!root.hoveredWs)
+        if (!root.hoveredWs || !(Config.bar.workspaces.indicatorFollowsPointer || Hypr.draggingWindow))
             return root.activeWsIdx;
 
         const idx = root.workspaceIndex(root.hoveredWs);

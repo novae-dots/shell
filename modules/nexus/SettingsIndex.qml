@@ -901,6 +901,14 @@ QtObject {
             page: "panels",
             path: [2, 6],
             title: Tr.tr("Workspaces"),
+            label: Tr.tr("Indicator follows the pointer"),
+            subtext: Tr.tr("Move it to the workspace you hover, on a left or right taskbar"),
+            keywords: "hover cursor mouse pill highlight"
+        },
+        {
+            page: "panels",
+            path: [2, 6],
+            title: Tr.tr("Workspaces"),
             label: Tr.tr("Active trail")
         },
         {

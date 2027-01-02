@@ -34,6 +34,8 @@ class BarWorkspaces : public settings::ObjectNode {
 
     CONFIG_PROPERTY(int, shown, 5)
     CONFIG_PROPERTY(bool, activeIndicator, true)
+    // NOTE(fork): the indicator goes to the workspace under the pointer, in a bar on a side edge
+    CONFIG_PROPERTY(bool, indicatorFollowsPointer, true)
     CONFIG_PROPERTY(bool, occupiedBg, false)
     CONFIG_PROPERTY(bool, showUnoccupied, true)
     CONFIG_PROPERTY(bool, perMonitor, true)
