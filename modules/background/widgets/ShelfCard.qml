@@ -110,6 +110,14 @@ WidgetCard {
         }
 
         IconButton {
+            icon: "handyman"
+            type: IconButton.Text
+            padding: Tokens.padding.extraSmall / 2
+            font: Tokens.font.icon.small
+            onClicked: ShelfTools.show(ShelfTools.screenOf(root))
+        }
+
+        IconButton {
             icon: "delete_sweep"
             type: IconButton.Text
             padding: Tokens.padding.extraSmall / 2

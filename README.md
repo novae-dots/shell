@@ -63,7 +63,7 @@ are grouped by area below.
 | **Desk editor** | Zoomed-out editing of the desktop: drag widgets in, resize them from any corner, and open a panel's settings from its page | Right-click the desktop, or hold a widget | [▶](https://cykler.dev/caelestia/demos/desk-editor) |
 | **Desktop widgets** | Over 30 widget cards in four surface styles, arranged by dragging, plus app shortcuts | *Nexus → Panels → Desktop* | [▶](https://cykler.dev/caelestia/demos/desktop) |
 | **Desktop lyrics** | Synced lyrics on the wallpaper, the sung word lit and each line scrolling as it plays | *Nexus → Panels → Wallpaper* | [▶](https://cykler.dev/caelestia/demos/desktop-lyrics) |
-| **Drop shelf** | A shelf for files: drag them in from any window and back out where you want them | Notch / desktop widgets | [▶](https://cykler.dev/caelestia/demos/drop-shelf) |
+| **Drop shelf** | A shelf for files: drag them in from any window and back out where you want them. Its tools pack them into an archive, make them smaller or convert them to another format | Notch / desktop widgets | [▶](https://cykler.dev/caelestia/demos/drop-shelf) |
 | **Live wallpapers** | Video wallpapers with play, pause and speed, a matching login frame, and a pause while nothing can see them | *Nexus → Wallpaper & style* | [▶](https://cykler.dev/caelestia/demos/live-wallpapers) |
 | **Per-screen wallpapers** | Give each monitor its own wallpaper, picked from the launcher or the wallpaper page | *Nexus → Wallpaper & style* | - |
 | **GitHub build watcher** | A repository's GitHub Actions or website build: the step it is on and whether it passed, in the notch, or in the taskbar when the notch is hidden, and as a desktop widget | *Nexus → Plugins → GitHub build watcher* | [▶](https://cykler.dev/caelestia/demos/website-builds) |
@@ -223,6 +223,9 @@ Optional dependencies:
 -   [`evolution-data-server`](https://gitlab.gnome.org/GNOME/evolution-data-server) and `python-gobject` -
     for the calendar events, which are read from the store GNOME Calendar keeps, so the dashboard and the
     event cards show the same calendars and events the app does
+-   `imagemagick`, `ghostscript`, `poppler`, `librsvg` and `libreoffice` - for the drop shelf's tools to shrink
+    and convert pictures, PDFs, SVGs and documents. Without one of them those files are greyed out and say
+    what they need. Archives are made with `bsdtar`, from `libarchive`
 -   [`kdeconnect`](https://invent.kde.org/network/kdeconnect-kde) - for the phone share card, which needs a
     systemd user session because the shell runs `kdeconnectd` as its own `caelestia-kdeconnect` unit
 -   [Caelestia Connect](https://github.com/maylton/caelestia-connect) - works for the phone share card in

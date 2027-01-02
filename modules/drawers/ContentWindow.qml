@@ -124,6 +124,15 @@ StyledWindow {
         screenState.launcher = false;
         screenState.dashboard = false;
         panels.popouts.close();
+        closeShelfTools();
+    }
+
+    // NOTE(fork): whether the drop shelf's tools are open on this screen
+    readonly property bool shelfToolsOpen: panels.shelfTools.shouldBeActive
+
+    function closeShelfTools(): void {
+        if (shelfToolsOpen)
+            ShelfTools.close();
     }
 
     name: "drawers"
@@ -132,7 +141,7 @@ StyledWindow {
     WlrLayershell.layer: sessionMenu.opened || sessionMenu.visible || panels.session.shown || (fsTransitionProg > 0 && contentItem.Config.general.showOverFullscreen) || (specialWs && hasFullscreenOnNormalWs) ? WlrLayer.Overlay : WlrLayer.Top
     // The sidebar takes the keyboard for the fields in its tabs, the game in its empty
     // notification dock, and Alt+Left and Alt+Right to move between the tabs
-    WlrLayershell.keyboardFocus: sessionMenu.opened ? WlrKeyboardFocus.Exclusive : panels.session.shouldBeActive || screenState.launcher || (screenState.dashboard && screenState.processList) || screenState.sidebar ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: sessionMenu.opened ? WlrKeyboardFocus.Exclusive : panels.session.shouldBeActive || screenState.launcher || (screenState.dashboard && screenState.processList) || screenState.sidebar || shelfToolsOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     mask: sessionMenu.opened ? null : hasFullscreen && !panels.session.shown ? emptyRegion : regions
 
@@ -196,6 +205,31 @@ StyledWindow {
         }
     }
 
+    // One panel at a time: these open over the tools, or want the keyboard they have
+    Connections {
+        function onDashboardChanged(): void {
+            if (root.screenState.dashboard)
+                root.closeShelfTools();
+        }
+
+        function onLauncherChanged(): void {
+            if (root.screenState.launcher)
+                root.closeShelfTools();
+        }
+
+        function onSidebarChanged(): void {
+            if (root.screenState.sidebar)
+                root.closeShelfTools();
+        }
+
+        function onSessionChanged(): void {
+            if (root.screenState.session)
+                root.closeShelfTools();
+        }
+
+        target: root.screenState
+    }
+
     Regions {
         id: regions
 
@@ -217,7 +251,7 @@ StyledWindow {
             // The session menu's dial takes the keyboard outright and covers the screen
             if (sessionMenu.opened)
                 return false;
-            if (panels.session.shouldBeActive)
+            if (panels.session.shouldBeActive || root.shelfToolsOpen)
                 return true;
             if ((s.launcher && conf.launcher.enabled) || (s.sidebar && conf.sidebar.enabled))
                 return true;
@@ -234,6 +268,7 @@ StyledWindow {
                 root.screenState.session = false;
             root.screenState.sidebar = false;
             root.screenState.dashboard = false;
+            root.closeShelfTools();
             panels.popouts.hasCurrent = false;
             bar.closeTray();
         }
@@ -282,7 +317,7 @@ StyledWindow {
 
         // Drop the blob layer while fullscreen hides the frame and no overlay panel is active;
         // fullscreen notifications use FullscreenOverlay unless ContentWindow is on Overlay.
-        readonly property bool blobsVisible: root.fsTransitionProg < 1 || (root.onOverlayLayer && (panels.notifications.hasPopups || panels.notifications.visible)) || panels.osd.visible || panels.dashboard.visible || panels.launcher.visible || panels.sidebar.visible || panels.utilities.visible || panels.popouts.hasCurrent || panels.dock.visible || panels.notch.visible || sessionMenu.visible || panels.session.visible || authBg.hosting
+        readonly property bool blobsVisible: root.fsTransitionProg < 1 || (root.onOverlayLayer && (panels.notifications.hasPopups || panels.notifications.visible)) || panels.osd.visible || panels.dashboard.visible || panels.launcher.visible || panels.sidebar.visible || panels.utilities.visible || panels.popouts.hasCurrent || panels.dock.visible || panels.notch.visible || panels.shelfTools.visible || sessionMenu.visible || panels.session.visible || authBg.hosting
 
         anchors.fill: parent
         visible: blobsVisible
@@ -411,6 +446,15 @@ StyledWindow {
             // (shrinking it on the way makes the blob renderer smooth it into a wedge under the bar)
             implicitHeight: panels.notch.inBarProg > 0.999 ? 0 : panels.notch.height
             implicitWidth: panels.notch.inBarProg > 0.999 ? 0 : panels.notch.width + leftExt + rightExt
+        }
+
+        // NOTE(fork): the shelf's tools, in the notch's place
+        PanelBg {
+            id: shelfToolsBg
+
+            panel: panels.shelfTools
+            deformAmount: 0.1
+            y: panels.shelfTools.y + bar.insetTop + root.notchShift
         }
 
         // NOTE(fork): the dock's panel when it is attached to the frame; floating, it draws its own
@@ -566,6 +610,14 @@ StyledWindow {
             notch.transform: Translate {
                 y: root.notchShift
             }
+            shelfTools.transform: [
+                Matrix4x4 {
+                    matrix: shelfToolsBg.deformMatrix
+                },
+                Translate {
+                    y: root.notchShift
+                }
+            ]
             session.transform: Matrix4x4 {
                 matrix: classicSessionBg.deformMatrix
             }

@@ -10,6 +10,7 @@ import qs.modules.notch as Notch
 import qs.modules.notifications as Notifications
 import qs.modules.osd as Osd
 import qs.modules.session as Session
+import qs.modules.shelftools as ShelfTools
 import qs.modules.sidebar as Sidebar
 import qs.modules.utilities as Utilities
 import qs.modules.bar.popouts as BarPopouts
@@ -38,6 +39,7 @@ Item {
     readonly property alias toasts: toasts
     readonly property alias sidebar: sidebar
     readonly property alias dock: dock
+    readonly property alias shelfTools: shelfTools
 
     // Which side edge each group of panels opens from. Every panel has its own setting (right by default); with
     // the bar on the right and bar.mirrorPanels on, all of them flip to the opposite side.
@@ -176,6 +178,15 @@ Item {
 
         screen: root.screen
         screenState: root.screenState
+    }
+
+    ShelfTools.Wrapper {
+        id: shelfTools
+
+        screen: root.screen
+        notch: notch
+        insetLeft: root.bar.insetLeft
+        insetRight: root.bar.insetRight
     }
 
     BarPopouts.ClipWrapper {

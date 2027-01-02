@@ -188,6 +188,10 @@ Item {
     readonly property bool showsTimer: Config.notch.enabled && wanted && Config.notch.showTimer && !coveredByFloating
     // NOTE(fork): and the same for the download ring, so the bar has it whenever the notch does not
     readonly property bool showsDownloads: Config.notch.enabled && root.downloadsShown && !coveredByFloating
+    // NOTE(fork): and the same for the drop shelf
+    readonly property bool showsShelf: Config.notch.enabled && root.shelfShown && (!coveredByFloating || root.shelfCalled)
+    // Whether the shelf's tools would open out of the notch, which an empty shelf has no bubble in
+    readonly property bool takesShelf: root.showsShelf || (Config.notch.enabled && emptyWorkspace && !coveredByFloating)
     // NOTE(fork): and the same for the recording dot
     readonly property bool showsRecording: Config.notch.enabled && root.recordingShown && !coveredByFloating
 
@@ -202,7 +206,7 @@ Item {
 
     // The authentication prompt is a panel of its own, drawn where the notch would be (it has to
     // hold the keyboard, which the drawers window cannot), so the notch steps out of its way
-    readonly property bool shouldBeActive: Config.notch.enabled && (persistent || trackActive || activityShown || downloadsShown || recordingShown || shelfShown || pluginShown) && !screenState.dashboard && !screenState.launcher && !NotchIsland.authActive && (!coveredByFloating || activityShown || shelfCalled || pluginCalled)
+    readonly property bool shouldBeActive: Config.notch.enabled && (persistent || trackActive || activityShown || downloadsShown || recordingShown || shelfShown || pluginShown) && !screenState.dashboard && !screenState.launcher && !NotchIsland.authActive && !ShelfTools.openOn(root.screen, "notch") && (!coveredByFloating || activityShown || shelfCalled || pluginCalled)
     property real offsetScale: shouldBeActive ? 0 : 1
 
     // NOTE(fork): an activity pulls the notch back out of the bar band (see inBarProg below) for as

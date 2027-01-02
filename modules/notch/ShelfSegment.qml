@@ -154,6 +154,17 @@ Item {
 
             IconButton {
                 Layout.alignment: Qt.AlignVCenter
+                visible: !root.dropping && Shelf.count > 0
+
+                icon: "handyman"
+                type: IconButton.Text
+                padding: Tokens.padding.extraSmall / 2
+                font: Tokens.font.icon.small
+                onClicked: ShelfTools.show(ShelfTools.screenOf(root))
+            }
+
+            IconButton {
+                Layout.alignment: Qt.AlignVCenter
                 Layout.rightMargin: Tokens.spacing.extraSmall
                 visible: !root.dropping && Shelf.count > 0
 

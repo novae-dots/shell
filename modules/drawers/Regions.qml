@@ -71,6 +71,14 @@ Region {
         height: panel.height * (1 - root.panels.utilities.offsetScale) + root.bar.insetBottom
     }
 
+    // NOTE(fork): the shelf's tools, out of the notch
+    R {
+        panel: root.panels.shelfTools
+        y: 0
+        width: root.panels.shelfTools.visible ? panel.width : 0
+        height: root.panels.shelfTools.visible ? panel.height + root.bar.insetTop : 0
+    }
+
     // NOTE(fork): the toasts, only while one of them has a button
     R {
         panel: root.panels.toasts

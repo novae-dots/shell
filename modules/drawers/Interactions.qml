@@ -350,7 +350,8 @@ CustomMouseArea {
     onPositionChanged: event => {
         root.updateHotCorner(event.x, event.y);
 
-        if (popouts.isDetached)
+        // NOTE(fork): nor over the shelf's tools, which the dashboard would open on top of
+        if (popouts.isDetached || root.panels.shelfTools.shouldBeActive)
             return;
 
         const x = event.x;

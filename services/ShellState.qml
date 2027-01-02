@@ -58,7 +58,7 @@ Singleton {
     // it is, since the popup would then be the only place the notification showed up at all; see
     // services/NotchIsland.qml.
     function notchCovered(): bool {
-        return sessionLocked || states.instances.some(s => s.dashboard || s.launcher);
+        return sessionLocked || (ShelfTools.open && ShelfTools.host === "notch") || states.instances.some(s => s.dashboard || s.launcher);
     }
 
     function forScreen(screen: ShellScreen): ScreenState {

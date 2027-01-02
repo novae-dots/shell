@@ -196,6 +196,10 @@ Singleton {
             root.add([path]);
         }
 
+        function tools(): void {
+            ShelfTools.show(null);
+        }
+
         function list(): string {
             return root.items.map(i => i.path).join("\n");
         }
